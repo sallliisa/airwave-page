@@ -169,18 +169,6 @@ a:focus-visible {
   letter-spacing: -.015em;
 }
 
-.details,
-.release-note {
-  max-width: 36ch;
-  margin: 10px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.45;
-}
-
-.release-note { font-size: 12px; }
-.release-note a { text-decoration: underline; text-underline-offset: 3px; }
-
 .download {
   display: inline-flex;
   align-items: center;
@@ -298,14 +286,4 @@ a:focus-visible {
   .description { font-size: 18px; line-height: 1.2; }
   .installation { margin-top: 12px; }
   .brew-install { margin-top: 8px; }
-}
-
-@media (max-height: 400px) {
-  html, body { overflow-y: auto; }
-  .page {
-    height: auto;
-    min-height: 100dvh;
-    grid-template-rows: auto minmax(min-content, 1fr);
-    row-gap: 12px;
-  }
 }
