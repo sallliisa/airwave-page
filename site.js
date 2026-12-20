@@ -52,18 +52,9 @@ function reconcileMotion() {
   const layer = document.importNode(template.content.firstElementChild, true);
   halo = layer;
   ambience.append(layer);
-  const grain = new Image();
-  grain.src = "assets/grain.png";
-  Promise.all([...layer.querySelectorAll("img"), grain].map(image => image.decode()))
+  Promise.all([...layer.querySelectorAll("img")].map(image => image.decode()))
     .then(() => {
       if (layer !== halo) return;
-      layer.addEventListener("transitionend", event => {
-        if (event.target === layer && event.propertyName === "opacity") {
-          layer.classList.add("is-moving");
-        }
-      });
-      // Establish the transparent state even when the images were cached.
-      getComputedStyle(layer).opacity;
       ambience.classList.add("is-live");
       monitorFrameRate();
     })
