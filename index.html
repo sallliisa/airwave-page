@@ -17,19 +17,15 @@
     <link rel="preload" href="assets/instrument-serif.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script src="site.js" defer></script>
+    <script src="wave.js" defer></script>
   </head>
   <body>
     <div class="ambience" aria-hidden="true" inert>
       <picture>
-        <source media="(max-width: 640px)" srcset="assets/background-phone.webp">
-        <img class="airwave-background" src="assets/background-desktop.webp" alt="" fetchpriority="high">
+        <source media="(max-width: 640px) and (aspect-ratio < 1/1)" srcset="assets/background-phone.webp">
+        <img src="assets/background-desktop.webp" alt="" fetchpriority="high">
       </picture>
-      <template id="live-background">
-        <div class="live-halo">
-          <img class="halo-field" src="design/background.svg" alt="">
-          <img class="halo-rim" src="design/halo.svg" alt="">
-        </div>
-      </template>
+      <canvas hidden></canvas>
     </div>
 
     <div class="page">

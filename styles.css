@@ -45,44 +45,14 @@ a:focus-visible {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 55% 75% at 20% 34%, #164686, #0a2855 53%, transparent),
-    linear-gradient(140deg, #0b264e, #061732);
 }
 
-.live-halo {
+.ambience img,
+.ambience canvas {
   position: absolute;
   inset: 0;
-  background: inherit;
-  opacity: 0;
-  transition: opacity 320ms ease-out;
-}
-
-.ambience.is-live .live-halo { opacity: 1; }
-
-.ambience img {
-  position: absolute;
-  left: -10%;
-  top: -10%;
-  width: 120%;
-  height: 110%;
-  transform-origin: 33% 45%;
-}
-
-.is-live .halo-field {
-  animation: field-drift 14s ease-in-out infinite alternate;
-}
-
-.is-live .halo-rim {
-  animation: rim-drift 10s ease-in-out infinite alternate;
-}
-
-@keyframes field-drift {
-  to { transform: translate(-3%, -2%) scale(1.06, .94); }
-}
-
-@keyframes rim-drift {
-  to { transform: translate(2.5%, 2%) scale(.98, 1.06) skewX(-4deg); }
+  width: 100%;
+  height: 100%;
 }
 
 .ambience::after {
@@ -241,28 +211,6 @@ a:focus-visible {
   .description { font-size: 30px; }
   .navigation { font-size: 15px; }
   .download { font-size: 15px; min-height: 46px; }
-}
-
-@media (min-width: 641px) and (max-width: 1000px),
-       (min-width: 560px) and (max-height: 600px) and (min-aspect-ratio: 3 / 2) {
-  .ambience img {
-    left: -8%;
-    width: 96%;
-    mask-image: linear-gradient(to right, black 48%, transparent 72%);
-  }
-}
-
-@media (max-width: 559px), (max-width: 640px) and (aspect-ratio < 3 / 2) {
-  .ambience {
-    background: radial-gradient(ellipse 130% 42% at 30% 72%, #13417b, transparent), #071c40;
-  }
-
-  .ambience img {
-    left: -20%;
-    top: max(50.3%, 35% + 130px);
-    width: 168%;
-    height: min(40.7%, 70% - 170px);
-  }
 }
 
 @media (max-width: 640px) {
